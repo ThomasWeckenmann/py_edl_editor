@@ -43,7 +43,9 @@ def set_edl_start_tc(edl, start_tc):
 
     """
     new_start_tc = tc_from_string(edl.fps, start_tc)
-    if new_start_tc:
+    # A zero-length Timecode is invalid, so an unchanged start must not be
+    # subtracted.
+    if new_start_tc and edl.events[0].rec_start_tc != new_start_tc:
         first_event_rec_start = edl.events[0].rec_start_tc
         diff = edl.events[0].rec_start_tc - new_start_tc
         for event in edl.events:

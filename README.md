@@ -6,9 +6,9 @@ py_edl_editor
 [![codecov](https://codecov.io/gh/ThomasWeckenmann/py_edl_editor/branch/main/graph/badge.svg?token=L68DDHRZAS)](https://codecov.io/gh/ThomasWeckenmann/py_edl_editor)
 [![Maintainability](https://api.codeclimate.com/v1/badges/dbfe6a28130fd9e06566/maintainability)](https://codeclimate.com/github/ThomasWeckenmann/py_edl_editor/maintainability)
 
-A python EDL (Edit Decision List) GUI, based on the EDL library
-by Simon Hargreaves https://pypi.org/project/edl/ which is using
-[pytimecode](https://code.google.com/p/pytimecode/).
+A python EDL (Edit Decision List) GUI. EDL parsing is based on the EDL
+library by Simon Hargreaves https://pypi.org/project/edl/ and uses
+[timecode](https://pypi.org/project/timecode/).
 Also using the cdl_convert library by Sean Wallitsch:
 https://github.com/shidarin/cdl_convert
 
@@ -32,17 +32,22 @@ Usage with EDL:
 Accepted framerate values ['60', '59.94', '50', '30', '29.97', '25', '24',
 '23.98'].
 
+Works with Python 3.11, 3.12, 3.13 and 3.14. PySide6 6.12 needs macOS 14
+or newer, or Linux with glibc 2.34 or newer (2.39 on ARM64).
+
 Dependencies:
 
-    PySide2
+    PySide6-Essentials
     cdl_convert
-    opentimelineio
     timecode
-    edl
+
+EDL reading and writing is based on the edl library by Simon Hargreaves (MIT,
+see LICENSE-edl). "Show OTIO Timeline" needs the OpenTimelineIO viewer
+(otioview) and its EDL adapter, which are installed separately.
 
 (The MIT License)
 
-Copyright © 2021 Thomas Weckenmann <tweckenmann0711@gmail.com>
+Copyright © 2021-2026 Thomas Weckenmann <tweckenmann0711@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the ‘Software’), to deal in

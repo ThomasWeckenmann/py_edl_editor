@@ -1,9 +1,9 @@
 """Models for the QT Table View."""
 
 # Import third-party modules
-from PySide2 import QtCore
-from PySide2 import QtGui
-from PySide2 import QtWidgets
+from PySide6 import QtCore
+from PySide6 import QtGui
+from PySide6 import QtWidgets
 
 
 class EditableDelegate(QtWidgets.QItemDelegate):
@@ -228,9 +228,13 @@ class EdlTable(QtCore.QAbstractTableModel):
             rec_end = self._timecode_string(edl_event.rec_end_tc)
             return "{0}\n{1}".format(rec_start, rec_end)
         if col == 8:
-            return (edl_event.src_end_tc - edl_event.src_start_tc).frames
+            return abs(
+                edl_event.src_end_tc.frames - edl_event.src_start_tc.frames
+            )
         if col == 9:
-            return (edl_event.rec_end_tc - edl_event.rec_start_tc).frames
+            return abs(
+                edl_event.rec_end_tc.frames - edl_event.rec_start_tc.frames
+            )
 
     def _cdl_string(self, cdl):
         """Return a human readable CDL string.

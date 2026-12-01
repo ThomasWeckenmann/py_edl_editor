@@ -1,6 +1,6 @@
 The MIT License (MIT)
 
-Copyright (c) 2021 Thomas Weckenmann
+Copyright (c) 2021-2026 Thomas Weckenmann
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -30,26 +30,21 @@ installing or using this software/tutorial, you agree to these terms.
 
 -----------------------------------------------------------------------
 
-> PySide2 [Copyright (C) 2009-2020, PySide2 Developers]:
-    This software uses PySide2; visit
+> PySide6 [Copyright (C) The Qt Company Ltd.]:
+    This software uses PySide6 under the LGPLv3; visit
     [ https://www.qt.io/licensing/ ] for details.
 
 > cdl_convert [Copyright (C) 2015, Sean Wallitsch]:
     This software uses cdl_convert; visit
     [ https://github.com/shidarin/cdl_convert/blob/master/LICENSE ] for details.
 
-> opentimelineio [Copyright (C) 2016-2021, opentimelineio Developers]:
-    This software uses opentimelineio; visit
-    [ https://github.com/PixarAnimationStudios/OpenTimelineIO/blob/master/LICENSE.txt ]
-    for details.
-
 > timecode [Copyright (C) 2014-2021, Joshua Banton, PyTimeCode developers and
     Erkan Ozgur Yilmaz]:
     This software uses timecode; visit the following URL for details:
     [ https://github.com/eoyilmaz/timecode/blob/master/LICENSE ]
 
-> edl [Copyright (C) 2013-2018 Simon Hargreaves]:
-    This software uses edl; visit the following URL for details:
-    [ https://github.com/simonh10/python-edl/blob/master/LICENSE ]
+> edl [Copyright (C) 2013 Simon Hargreaves]:
+    py_edl_editor/edl.py is based on the edl library; see LICENSE-edl for
+    its license.
 
 -----------------------------------------------------------------------

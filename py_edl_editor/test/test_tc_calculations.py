@@ -35,6 +35,15 @@ def test_set_start_tc():
     assert zero_start_edl.to_string() == expected
 
 
+def test_set_start_tc_to_current_start():
+    """Setting the start the EDL already has changes nothing."""
+    edl_path = os.path.join(DIRNAME, "files/edl_with_gaps.edl")
+    test_edl = parse_edl(edl_path, "24")
+    expected = test_edl.to_string()
+    start = str(test_edl.events[0].rec_start_tc)
+    assert set_edl_start_tc(test_edl, start).to_string() == expected
+
+
 def test_tc_from_string_with_frame_input():
     """Returns correct tc instance from string containing a frame number."""
     input_frames = "86400"

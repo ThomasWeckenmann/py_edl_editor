@@ -1,0 +1,19 @@
+TITLE: Drop Frame Transitions
+
+001    A001C003_V2                      V     C        00:59:59;25 01:00:02;05 00:59:57;25 01:00:00;05
+* FROM CLIP NAME: shot a edited
+* SOURCE FILE: A001C003.mov
+* LOC: 01:00:01:00 RED   first locator
+* ASC_SOP (1.1 1.0 0.9)(0.01 0.0 -0.01)(1.0 1.0 1.2)
+* ASC_SAT 0.8
+
+002    A001C003                         V     C        01:00:01;25 01:00:02;05 00:59:59;25 01:00:00;05
+
+002    B002C010                         V     D   030  02:09:59;25 02:10:04;05 00:59:59;25 01:00:04;05
+EFFECTS NAME IS CROSS DISSOLVE
+* FROM CLIP NAME: shot b
+M2   B002C010 48.0                      02:10:00;00 
+
+003    C003C001                         V     W001 015  02:59:59;25 03:00:03;05 01:00:03;25 01:00:07;05
+* FROM CLIP NAME: shot c
+

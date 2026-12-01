@@ -2,17 +2,19 @@
 
 # Import built-in modules
 import os
+import shutil
 import subprocess
 import sys
 
 # Import third-party modules
 from cdl_convert import collection, write  # type: ignore
-from PySide2 import QtWidgets
+from PySide6 import QtWidgets
 
 # Import local modules
 from py_edl_editor.cdl_tools import add_ccc_to_edl
 from py_edl_editor.cdl_tools import add_cdls_to_edl
 from py_edl_editor.edl_parser import parse_edl
+from py_edl_editor.edl_parser import write_edl
 from py_edl_editor.tc_tools import add_handles_to_edl
 from py_edl_editor.tc_tools import remove_edl_gaps
 from py_edl_editor.tc_tools import set_edl_start_tc
@@ -100,8 +102,12 @@ class GuiController:
     def switch_reel(self):
         """Switch EDL Reel and EDL Clip Name."""
         for event in self.edl.events:
+            # Events such as the outgoing side of a dissolve have no name.
+            new_reel = "".join((event.clip_name or "").split())
+            if not new_reel:
+                continue
             reel = event.reel
-            event.reel = event.clip_name.replace(" ", "")
+            event.reel = new_reel
             event.clip_name = reel
             self._fix_event_clip_name_comment(event)
         self._fill_edl_table()
@@ -119,7 +125,8 @@ class GuiController:
     def copy_source_file_to_reel(self):
         """Copy Source File to Reel."""
         for event in self.edl.events:
-            event.reel = event.source_file
+            if event.source_file:
+                event.reel = event.source_file
         self._fill_edl_table()
 
     def remove_reel_ext(self):
@@ -177,23 +184,25 @@ class GuiController:
         """Save EDL (overwrite loaded EDL file)."""
         for event in self.edl.events:
             self._fix_event_clip_name_comment(event)
-        self._write_file(self.edl_path, [self.edl.to_string()])
+        write_edl(self.edl, self.edl_path)
 
     def save_edl_as(self):
         """Save EDL to user specified file path."""
         dest_file_path = QtWidgets.QFileDialog.getSaveFileName(
             caption="Save File As...", dir=self.edl_path
         )[0]
-        self._write_file(dest_file_path, [self.edl.to_string()])
+        if not dest_file_path:
+            return
+        write_edl(self.edl, dest_file_path)
         self.edl_path = dest_file_path
         self.update_edl_view()
 
     def export_cdl(self):
         """Export CDLs as textfiles. CDL type based on GUI dropdown."""
         cdl_type = self.gui.cdl_type.currentText()
-        self.dest_folder = QtWidgets.QFileDialog.getExistingDirectory(
-            caption="Choose folder", dir=self.edl_path
-        )
+        self.dest_folder = self._choose_export_folder("Export CDLs")
+        if not self.dest_folder:
+            return
         cdls = []
         for event in self.edl.events:
             if event.cdl.has_sop and event.cdl.has_sat:
@@ -216,9 +225,9 @@ class GuiController:
 
     def export_reels_txt(self):
         """Export all Reel Names to a textfile."""
-        self.dest_folder = QtWidgets.QFileDialog.getExistingDirectory(
-            caption="Choose folder", dir=self.edl_path
-        )
+        self.dest_folder = self._choose_export_folder("Export Reels")
+        if not self.dest_folder:
+            return
         # pylint: disable=consider-using-set-comprehension
         reels = sorted(set([event.reel for event in self.edl.events]))
         basename = os.path.split(self.edl_path)[1].split(".")[0]
@@ -230,6 +239,8 @@ class GuiController:
         cdl_path = QtWidgets.QFileDialog.getOpenFileName(
             caption="Import CDLs", dir=self.edl_path, filter="*.c*"
         )[0]
+        if not cdl_path:
+            return
         cdl_type = os.path.splitext(cdl_path)[1]
         if cdl_type == ".ccc":
             add_ccc_to_edl(self.edl, cdl_path)
@@ -271,7 +282,32 @@ class GuiController:
 
     def show_otio_timeline(self):
         """Open EDL as open timeline io view."""
+        if shutil.which("otioview") is None:
+            QtWidgets.QMessageBox.information(
+                self.gui,
+                "OTIO Viewer not found",
+                "Showing the timeline needs the OpenTimelineIO viewer "
+                "(otioview), which is installed separately.",
+            )
+            return
+        # pylint: disable=consider-using-with
         subprocess.Popen(["otioview", "{0}".format(self.edl_path)])
+
+    def _choose_export_folder(self, caption):
+        """Return the folder the user picks for an export, or "" on cancel.
+
+        A dialog instance is used instead of getExistingDirectory so the
+        accept button can say Export instead of Open.
+        """
+        dialog = QtWidgets.QFileDialog(
+            self.gui, caption, os.path.dirname(os.path.abspath(self.edl_path))
+        )
+        dialog.setFileMode(QtWidgets.QFileDialog.FileMode.Directory)
+        dialog.setOption(QtWidgets.QFileDialog.Option.ShowDirsOnly)
+        dialog.setLabelText(QtWidgets.QFileDialog.DialogLabel.Accept, "Export")
+        if dialog.exec():
+            return dialog.selectedFiles()[0]
+        return ""
 
     def _set_edl(self):
         """Parse and set the EDL."""

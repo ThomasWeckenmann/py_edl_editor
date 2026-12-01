@@ -4,8 +4,8 @@
 import sys
 
 # Import third-party modules
-from PySide2 import QtCore
-from PySide2 import QtWidgets
+from PySide6 import QtCore
+from PySide6 import QtWidgets
 
 # Import local modules
 from py_edl_editor.edl_table import EdlTable
@@ -257,7 +257,7 @@ class PyEdlEditorApp(QtWidgets.QWidget):
 
         """
         self.show()
-        qt_app.exec_()
+        qt_app.exec()
 
 
 class EdlEditor(QtWidgets.QWidget):

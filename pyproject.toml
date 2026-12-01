@@ -1,22 +1,32 @@
 [build-system]
-requires = ["flit_core >=2,<4"]
+requires = ["flit_core >=3.2,<4"]
 build-backend = "flit_core.buildapi"
 
-[tool.flit.metadata]
-module = "py_edl_editor"
-author = "Thomas Weckenmann"
-author-email = "tweckenmann0711@gmail.com"
-home-page = "https://github.com/ThomasWeckenmann/py_edl_editor"
-classifiers = [ "License :: OSI Approved :: MIT License",]
-description-file = "README.md"
-requires-python = ">=3.7"
-requires = [
-    "PySide2",
-    "cdl_convert",
-    "opentimelineio",
-    "timecode",
-    "edl",
+[project]
+name = "py_edl_editor"
+authors = [{name = "Thomas Weckenmann", email = "tweckenmann0711@gmail.com"}]
+readme = "README.md"
+license = {file = "LICENSE"}
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+requires-python = ">=3.11"
+dynamic = ["version", "description"]
+dependencies = [
+    "PySide6-Essentials>=6.12",
+    "cdl_convert>=0.9.2",
+    "timecode>=1.5.1",
 ]
 
-[tool.flit.scripts]
+[project.urls]
+Home = "https://github.com/ThomasWeckenmann/py_edl_editor"
+
+[project.scripts]
 edl_editor = "py_edl_editor.__main__:main"
+
+[tool.black]
+line-length = 79

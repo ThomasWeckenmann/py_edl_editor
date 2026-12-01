@@ -5,8 +5,10 @@ import os
 import re
 
 # Import third-party modules
-from edl import Parser  # type: ignore
 from cdl_convert import correction  # type: ignore
+
+# Import local modules
+from py_edl_editor import edl as edl_format
 
 
 def parse_edl(edl_path, fps):
@@ -21,12 +23,11 @@ def parse_edl(edl_path, fps):
 
     """
     edl = None
-    parser = Parser(fps)
     # Clear members, so the ids are empty and no unique ids are created.
     correction.ColorCorrection.members = {}
     if os.path.isfile(edl_path):
         with open(edl_path) as edl_file:
-            edl = parser.parse(edl_file)
+            edl = edl_format.parse(edl_file, fps)
             for event in edl.events:
                 event.cdl = correction.ColorCorrection(event.reel)
                 event.has_locator = False
@@ -39,6 +40,18 @@ def parse_edl(edl_path, fps):
                         if "LOC: " in comment:
                             add_avid_locator(event, comment)
     return edl
+
+
+def write_edl(edl, edl_path):
+    """Write the EDL to a file, ending with a newline.
+
+    Args:
+        edl (py_edl_editor.edl.Edl): EDL to write.
+        edl_path (str): Destination file path.
+
+    """
+    with open(edl_path, "w") as edl_file:
+        edl_file.write(edl.to_string() + "\n")
 
 
 def add_sop(cdl, comment):
