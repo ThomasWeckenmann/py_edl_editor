@@ -9,7 +9,7 @@ from PySide6 import QtWidgets
 class EditableDelegate(QtWidgets.QItemDelegate):
     """Delegate class that enables the cell to be editable."""
 
-    # pylint: disable=invalid-name,no-self-use,too-few-public-methods
+    # pylint: disable=invalid-name,too-few-public-methods
     def setEditorData(self, editor, index):
         """Set index to the correct initial value.
 
@@ -154,7 +154,6 @@ class EdlTable(QtCore.QAbstractTableModel):
             self.events[index.row()].clip_name = value
         return True
 
-    # pylint: disable=no-self-use
     def flags(self, index):
         """Return the item flags for the given index.
 
