@@ -2,7 +2,7 @@
 
 Version 0.2.2 with the former edl library saved the cut-only EDLs unchanged
 and wrote the files in files/saved for the others, so these tests check that
-saved EDLs stay byte-for-byte the same.
+saved EDLs stay byte-for-byte the same, apart from the platform's line endings.
 """
 
 # Import built-in modules
@@ -34,8 +34,12 @@ def _save(edl, path):
 
 
 def _read(path):
+    """Return the file's bytes with line endings as on Linux and macOS.
+
+    Saving writes the platform's line endings, so CRLF on Windows.
+    """
     with open(path, "rb") as edl_file:
-        return edl_file.read()
+        return edl_file.read().replace(b"\r\n", b"\n")
 
 
 @pytest.mark.parametrize(

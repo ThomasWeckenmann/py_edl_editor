@@ -9,9 +9,10 @@ on:
 
 jobs:
     build:
-        runs-on: ubuntu-latest
+        runs-on: ${{ matrix.os }}
         strategy:
             matrix:
+                os: [ubuntu-latest, windows-latest]
                 python-version: ["3.11", "3.12", "3.13", "3.14"]
 
         steps:
@@ -25,6 +26,7 @@ jobs:
 
             - name: Install Qt system libraries
               # PySide6 needs libEGL to import, which pylint does to check Qt.
+              if: runner.os == 'Linux'
               run: sudo apt-get update && sudo apt-get install -y libegl1
 
             - name: Install tox
